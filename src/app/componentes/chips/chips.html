@@ -1,0 +1,10 @@
+<div class="chips" role="group" [attr.aria-label]="rotulo()">
+  @for (o of opcoes(); track o.valor) {
+    <button type="button" [attr.aria-pressed]="o.valor === valor()" (click)="valor.set(o.valor)">
+      {{ o.texto }}
+      @if (o.detalhe) {
+        <small>{{ o.detalhe }}</small>
+      }
+    </button>
+  }
+</div>

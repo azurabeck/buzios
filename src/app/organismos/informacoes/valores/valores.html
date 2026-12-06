@@ -1,0 +1,42 @@
+@let t = idioma.t();
+<div class="pagina">
+  <p class="intro">{{ t.valoresIntro }}</p>
+
+  <div class="pacotes">
+    @for (id of pacotes; track id) {
+      <article class="pacote">
+        <span class="info">
+          <b>{{ t[id].n }}</b>
+          <em>{{ t[id].h }}</em>
+          <small>{{ t[id].d }}</small>
+        </span>
+        <span class="valor">
+          <strong>{{ reais(precos[id]) }}</strong>
+          <small>{{ t.porCarro }}</small>
+        </span>
+      </article>
+    }
+  </div>
+
+  <h3>{{ t.regrasTitulo }}</h3>
+  <ul class="regras">
+    @for (s of regras(); track s.titulo) {
+      <li>
+        <b>{{ s.titulo }}</b>
+        @for (i of s.itens; track i) {
+          <p>{{ i }}</p>
+        }
+      </li>
+    }
+  </ul>
+  <button type="button" class="btn contorno" (click)="info.abrirTermos()">
+    {{ t.termosCompletos }}
+  </button>
+</div>
+
+<div class="rodape">
+  <p class="mini">{{ t.valoresNota }}</p>
+  <button type="button" class="btn destaque" (click)="info.abrir('contato')">
+    {{ t.falar }}
+  </button>
+</div>

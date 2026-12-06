@@ -1,0 +1,58 @@
+.contato {
+  display: grid;
+  gap: 18px;
+}
+
+.intro {
+  font-size: 18px;
+}
+
+.canal {
+  display: grid;
+  gap: 8px;
+  padding: 18px 20px;
+  border: 2px solid var(--linha);
+  border-radius: 16px;
+
+  h3 {
+    font-size: 18px;
+    color: var(--cinza);
+  }
+}
+
+.numero {
+  font-size: 30px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.qr {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 700;
+
+  app-qr-code {
+    flex: none;
+    width: 200px;
+  }
+}
+
+.so-celular {
+  display: none;
+}
+
+@media (max-width: 699px) {
+  .so-tablet {
+    display: none;
+  }
+
+  .so-celular {
+    display: block;
+  }
+
+  .numero {
+    font-size: 24px;
+  }
+}

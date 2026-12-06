@@ -1,0 +1,158 @@
+dialog {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  color: #000;
+
+  &[open] {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 100dvh;
+  }
+
+  &.dividida[open] {
+    grid-template-columns: var(--lado) 1fr;
+  }
+}
+
+.lado {
+  display: none;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: #12516b;
+}
+
+.dividida .lado {
+  display: block;
+}
+
+.painel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+header {
+  display: grid;
+  gap: 14px;
+  padding: 18px 28px 12px;
+}
+
+.navegacao {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+h2 {
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.nav {
+  min-height: 50px;
+  padding: 0 20px;
+  border: 1px solid #8a8a8a;
+  border-radius: 25px;
+  background: #fff;
+  font-weight: 700;
+  font-size: 17px;
+  white-space: nowrap;
+
+  &:active {
+    background: #eee;
+  }
+
+  span {
+    font-size: 24px;
+    line-height: 0;
+  }
+}
+
+.passos {
+  display: flex;
+  gap: 6px;
+
+  i {
+    flex: 1;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--linha);
+
+    &.feito {
+      background: var(--verm);
+    }
+  }
+}
+
+.conteudo {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 10px 28px 24px;
+}
+
+/* tablet em pé: foto em cima, painel embaixo */
+@media (orientation: portrait) and (min-width: 700px) {
+  dialog.dividida[open] {
+    grid-template-columns: 1fr;
+    grid-template-rows: var(--lado-em-pe, 46dvh) 1fr;
+  }
+}
+
+/* celular: tudo em uma coluna que rola, com os botões sempre no topo */
+@media (max-width: 699px) {
+  dialog[open],
+  dialog.dividida[open] {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+
+  .painel {
+    display: contents;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    order: -1;
+    gap: 10px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--linha);
+    background: #fff;
+  }
+
+  .foto-depois .lado {
+    order: 2;
+  }
+
+  .lado {
+    flex: none;
+    background: none;
+    overflow: visible;
+  }
+
+  .conteudo {
+    flex: none;
+    overflow: visible;
+    padding: 16px;
+  }
+
+  h2 {
+    font-size: 19px;
+  }
+
+  .nav {
+    min-height: 46px;
+    padding: 0 16px;
+    font-size: 15px;
+  }
+}

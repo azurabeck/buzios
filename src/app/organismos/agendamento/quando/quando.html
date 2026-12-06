@@ -1,0 +1,77 @@
+@let t = idioma.t();
+@let p = reserva.pedido();
+<form class="form" novalidate (ngSubmit)="continuar()">
+  <div class="dupla">
+    <label class="campo">
+      <span>{{ t.data }}</span>
+      <input
+        type="date"
+        name="data"
+        [min]="minimo"
+        [ngModel]="p.data"
+        (ngModelChange)="reserva.mudar({ data: $event })"
+      />
+    </label>
+    <div class="campo">
+      <span>{{ t.pessoas }}</span>
+      <app-chips
+        [rotulo]="t.pessoas"
+        [opcoes]="pessoas"
+        [valor]="p.pessoas"
+        (valorChange)="reserva.mudar({ pessoas: $event })"
+      />
+    </div>
+  </div>
+
+  <div class="campo">
+    <span>{{ t.pet }}</span>
+    <app-chips
+      [rotulo]="t.pet"
+      [opcoes]="pets()"
+      [valor]="p.pet"
+      (valorChange)="reserva.mudar({ pet: $event })"
+    />
+    @if (p.pet) {
+      <p class="nota">{{ t.petNota }}</p>
+    }
+  </div>
+
+  @if (p.pacote === 'dia') {
+    <div class="campo">
+      <span>{{ t.retorno }}</span>
+      <app-chips
+        [rotulo]="t.retorno"
+        [opcoes]="retornos()"
+        [valor]="p.retorno"
+        (valorChange)="reserva.mudar({ retorno: $event })"
+      />
+      <p class="nota">{{ t.amanhaNota }}</p>
+    </div>
+  }
+
+  @if (p.pacote === 'trecho') {
+    <div class="campo">
+      <span>{{ t.sentido }}</span>
+      <app-chips
+        [rotulo]="t.sentido"
+        [opcoes]="sentidos()"
+        [valor]="p.sentido"
+        (valorChange)="reserva.mudar({ sentido: $event })"
+      />
+    </div>
+    <label class="campo">
+      <span>{{ t.hora }}</span>
+      <input
+        type="time"
+        name="hora"
+        [ngModel]="p.hora"
+        (ngModelChange)="reserva.mudar({ hora: $event })"
+      />
+    </label>
+  }
+
+  <div class="rodape">
+    <p class="erro" role="alert">{{ erro() }}</p>
+    <button class="btn destaque">{{ t.continuar }}</button>
+  </div>
+</form>

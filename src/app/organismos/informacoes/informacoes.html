@@ -1,0 +1,51 @@
+<app-janela
+  [aberta]="explorando()"
+  [titulo]="idioma.t().saibaTitulo"
+  [chave]="info.tela()"
+  [manterLista]="true"
+  lado="66%"
+  (voltar)="info.voltar()"
+  (sair)="inicio()"
+>
+  <div lado class="cheio">
+    @if (lugar(); as l) {
+      <app-lugar-detalhe [lugar]="l" />
+    } @else if (info.tela() === 'noticia') {
+      <app-noticia />
+    }
+  </div>
+  @if (explorando()) {
+    <app-lugares />
+  }
+</app-janela>
+
+<app-janela
+  [aberta]="info.tela() === 'valores' || info.tela() === 'contato'"
+  [titulo]="info.tela() === 'contato' ? idioma.t().falar : idioma.t().valoresBotao"
+  [chave]="info.tela()"
+  lado="50%"
+  ladoEmPe="38dvh"
+  [fotoDepois]="true"
+  (voltar)="info.voltar()"
+  (sair)="inicio()"
+>
+  <div lado class="cheio">
+    <app-como-funciona />
+  </div>
+  @if (info.tela() === 'valores') {
+    <app-valores />
+  } @else if (info.tela() === 'contato') {
+    <app-contato />
+  }
+</app-janela>
+
+<app-janela
+  [aberta]="info.tela() === 'termos'"
+  [titulo]="idioma.t().termos"
+  (voltar)="info.voltar()"
+  (sair)="inicio()"
+>
+  @if (info.tela() === 'termos') {
+    <app-termos />
+  }
+</app-janela>

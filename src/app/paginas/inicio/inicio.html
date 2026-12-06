@@ -1,0 +1,64 @@
+@let t = idioma.t();
+<main class="home">
+  <app-filme />
+
+  <aside class="painel">
+    <nav class="idiomas" aria-label="Idioma / Language">
+      @for (l of idiomas; track l; let ultimo = $last) {
+        <button
+          type="button"
+          [attr.aria-pressed]="l === idioma.lang()"
+          (click)="idioma.lang.set(l)"
+        >
+          {{ l.toUpperCase() }}
+        </button>
+        @if (!ultimo) {
+          <span>/</span>
+        }
+      }
+    </nav>
+
+    <div class="marca">
+      <h1>Búzios</h1>
+      <p class="slogan">{{ t.slogan }}</p>
+      <button type="button" class="premio" (click)="info.tela.set('noticia')">
+        ★ {{ t.premio }}
+      </button>
+    </div>
+
+    <div class="acoes">
+      <button type="button" class="btn" (click)="info.tela.set('valores')">
+        {{ t.valoresBotao }}
+      </button>
+      <button type="button" class="btn contorno" (click)="info.explorar()">
+        {{ t.saibaMais }}
+      </button>
+      @if (agendamento) {
+        <button type="button" class="btn destaque" (click)="reserva.tela.set('pacotes')">
+          {{ t.agende }}
+        </button>
+      } @else {
+        <button type="button" class="btn destaque" (click)="info.abrir('contato')">
+          {{ t.falar }}
+        </button>
+      }
+      <button type="button" class="termos" (click)="info.abrirTermos()">{{ t.termos }}</button>
+    </div>
+
+    <p class="preco">
+      {{ t.aPartir }} <b>{{ menorPreco }}</b> {{ t.porCarroCurto }}
+    </p>
+
+    <div class="qr">
+      @if (endereco) {
+        <app-qr-code [texto]="endereco" />
+      }
+      <span>{{ endereco ? idioma.t().qr : idioma.t().qrEspera }}</span>
+    </div>
+  </aside>
+</main>
+
+@if (agendamento) {
+  <app-agendamento />
+}
+<app-informacoes />

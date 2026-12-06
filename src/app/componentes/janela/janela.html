@@ -1,0 +1,35 @@
+<dialog
+  #dialogo
+  [class.dividida]="dividida()"
+  [class.foto-depois]="fotoDepois()"
+  [style.--lado]="lado()"
+  [style.--lado-em-pe]="ladoEmPe()"
+  [attr.aria-label]="titulo()"
+  (cancel)="aoCancelar($event)"
+  (close)="aoFechar()"
+>
+  <div class="lado"><ng-content select="[lado]" /></div>
+
+  <div class="painel">
+    <header>
+      <div class="navegacao">
+        <button type="button" class="nav" (click)="voltar.emit()">
+          <span aria-hidden="true">‹</span> {{ idioma.t().voltar }}
+        </button>
+        <button type="button" class="nav" (click)="sair.emit()">{{ idioma.t().inicio }}</button>
+      </div>
+      @if (passo()) {
+        <div class="passos" aria-hidden="true">
+          @for (n of lista(); track n) {
+            <i [class.feito]="n <= passo()"></i>
+          }
+        </div>
+      }
+      <h2>{{ titulo() }}</h2>
+    </header>
+
+    <div #conteudo class="conteudo">
+      <ng-content />
+    </div>
+  </div>
+</dialog>

@@ -1,0 +1,42 @@
+@let t = idioma.t();
+@if (aberta()) {
+  <div class="leitor">
+    <div class="topo">
+      <button type="button" class="btn" (click)="aberta.set(false)">‹ {{ t.noticiaFechar }}</button>
+      <span class="mini">buzios.rj.gov.br · {{ t.noticiaCarregar }}</span>
+    </div>
+    <!-- sem scripts, sem novas abas e sem sair do site -->
+    <iframe
+      src="https://buzios.rj.gov.br/buzios-e-eleita-pela-terceira-vez-consecutiva-a-cidade-turistica-mais-amada-do-estado-do-rio/"
+      title="Prefeitura de Armação dos Búzios"
+      sandbox="allow-same-origin"
+      referrerpolicy="no-referrer"
+    ></iframe>
+  </div>
+} @else {
+  <article class="cena">
+    <img src="fotos/abertura.jpg" alt="Búzios" />
+    <small class="credito">{{ t.foto }}: Ronaldo Gouvêa / Unsplash</small>
+
+    <div class="texto">
+      <p class="resumo">★ {{ t.premio }}</p>
+      <h3>{{ t.noticiaTitulo }}</h3>
+      <p>{{ t.noticiaTexto }}</p>
+      <div class="fontes">
+        <button type="button" class="btn destaque" (click)="aberta.set(true)">
+          {{ t.noticiaLer }}
+        </button>
+        <div class="veja">
+          <app-qr-code class="so-tablet" [texto]="veja" />
+          <span>
+            <b>{{ t.noticiaVeja }}</b>
+            <span class="so-tablet">{{ t.noticiaQr }}</span>
+            <a class="so-celular" target="_blank" rel="noopener" [href]="veja">{{
+              t.noticiaCel
+            }}</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </article>
+}

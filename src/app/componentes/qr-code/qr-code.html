@@ -1,0 +1,9 @@
+<svg
+  [attr.viewBox]="'0 0 ' + desenho().lado + ' ' + desenho().lado"
+  shape-rendering="crispEdges"
+  role="img"
+  aria-label="QR code"
+>
+  <path fill="#fff" [attr.d]="'M0 0h' + desenho().lado + 'v' + desenho().lado + 'H0z'" />
+  <path [attr.d]="desenho().d" />
+</svg>

@@ -1,0 +1,33 @@
+@let t = idioma.t();
+@let p = reserva.pedido();
+<aside>
+  <img [src]="vazio() ? 'fotos/abertura.jpg' : fotos[p.pacote]" alt="" />
+  <div class="texto">
+    @if (vazio()) {
+      <h3>Búzios</h3>
+      <p>{{ t.slogan }}</p>
+      <ul>
+        <li>{{ t.vantagem1 }}</li>
+        <li>{{ t.vantagem2 }}</li>
+        <li>{{ t.vantagem3 }}</li>
+      </ul>
+    } @else {
+      <small>{{ t.seuPedido }}</small>
+      <h3>{{ t[p.pacote].n }}</h3>
+      <dl>
+        @for (linha of reserva.linhas(); track linha[0]; let i = $index, ultimo = $last) {
+          @if (i > 0 && !ultimo && linha[1]) {
+            <div>
+              <dt>{{ linha[0] }}</dt>
+              <dd>{{ linha[1] }}</dd>
+            </div>
+          }
+        }
+      </dl>
+      <p class="total">
+        <span>{{ t.total }}</span>
+        <strong>{{ reais(reserva.total()) }}</strong>
+      </p>
+    }
+  </div>
+</aside>

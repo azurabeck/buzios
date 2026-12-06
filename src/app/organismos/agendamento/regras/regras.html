@@ -1,0 +1,46 @@
+@let t = idioma.t();
+@let p = reserva.pedido();
+<form class="form" novalidate (ngSubmit)="continuar()">
+  <p>{{ t.regrasIntro }}</p>
+
+  <ul class="importantes" tabindex="0">
+    @for (s of importantes(); track s.titulo) {
+      <li>
+        <b>{{ s.titulo }}</b>
+        @for (i of s.itens; track i) {
+          <p>{{ i }}</p>
+        }
+      </li>
+    }
+  </ul>
+
+  <button type="button" class="btn contorno" (click)="info.abrirTermos()">
+    {{ t.termosLer }}
+  </button>
+
+  <div class="aceites">
+    <label class="marcar">
+      <input
+        type="checkbox"
+        name="maior"
+        [ngModel]="p.maior"
+        (ngModelChange)="reserva.mudar({ maior: $event })"
+      />
+      <span>{{ t.maiorAceite }}</span>
+    </label>
+    <label class="marcar">
+      <input
+        type="checkbox"
+        name="termos"
+        [ngModel]="p.termos"
+        (ngModelChange)="reserva.mudar({ termos: $event })"
+      />
+      <span>{{ t.termosAceite }}</span>
+    </label>
+  </div>
+
+  <div class="rodape">
+    <p class="erro" role="alert">{{ erro() }}</p>
+    <button class="btn destaque">{{ t.continuar }}</button>
+  </div>
+</form>

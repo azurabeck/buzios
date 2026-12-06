@@ -1,0 +1,24 @@
+.importantes {
+  max-height: 34dvh;
+  padding: 16px 18px 16px 36px;
+  border: 2px solid var(--verm);
+  border-radius: 14px;
+  overflow: auto;
+  font-size: 16px;
+  line-height: 1.45;
+
+  li + li {
+    margin-top: 8px;
+  }
+}
+
+.aceites {
+  display: grid;
+  gap: 6px;
+}
+
+@media (max-width: 699px) {
+  .importantes {
+    max-height: none;
+  }
+}

@@ -1,0 +1,28 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button {
+  min-width: 60px;
+  min-height: 56px;
+  padding: 6px 18px;
+  border: 1px solid #8a8a8a;
+  border-radius: 10px;
+  background: #fff;
+  font-weight: 700;
+  font-size: 17px;
+
+  &[aria-pressed='true'] {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+  }
+}
+
+small {
+  display: block;
+  font-weight: 400;
+  font-size: 13px;
+}

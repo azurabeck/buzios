@@ -1,0 +1,14 @@
+@let t = idioma.t();
+<article class="cena">
+  <img [src]="foto()" alt="" />
+  <small class="credito">{{ t.foto }}: {{ credito() }}</small>
+
+  <div class="texto">
+    <h3>{{ t.comoFunciona }}</h3>
+    <ol>
+      @for (p of t.comoPassos; track p) {
+        <li>{{ p }}</li>
+      }
+    </ol>
+  </div>
+</article>

@@ -1,0 +1,42 @@
+:host {
+  display: block;
+  min-height: 0;
+}
+
+.filme {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #12516b center / cover;
+}
+
+video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #1d1f24cc;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: 24px;
+    border-left: 22px solid #fff;
+    border-top: 14px solid transparent;
+    border-bottom: 14px solid transparent;
+  }
+
+  &.tocando:not(:focus-visible) {
+    opacity: 0;
+  }
+}

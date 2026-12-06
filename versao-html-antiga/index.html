@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Búzios · O Rio é muito mais</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="home">
+  <section class="filme" id="filme">
+    <video id="video" muted loop playsinline preload="auto"></video>
+    <button class="play" id="play" hidden></button>
+    <input class="barra" id="barra" type="range" min="0" max="1000" value="0" hidden>
+  </section>
+  <aside class="painel">
+    <nav class="idiomas" aria-label="Idioma / Language">
+      <button data-lang="pt">PT</button><i>/</i><button data-lang="en">EN</button><i>/</i><button data-lang="es">ES</button>
+    </nav>
+    <div class="marca"><h1>Búzios</h1><p data-t="slogan"></p></div>
+    <div class="acoes">
+      <button class="btn" id="verPacotes" data-t="ver"></button>
+      <button class="btn" id="agendar" data-t="agende"></button>
+    </div>
+    <div class="qr" id="qrSite"></div>
+  </aside>
+</main>
+<dialog id="folha" aria-labelledby="titulo">
+  <header><button id="voltar" class="icone">‹</button><h2 id="titulo"></h2><button id="fechar" class="icone">×</button></header>
+  <div id="conteudo"></div>
+</dialog>
+<script src="qrcode.js"></script>
+<script src="config.js"></script>
+<script src="textos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<section class="filme" [style.background-image]="capa">
+  <video
+    #video
+    loop
+    playsinline
+    preload="auto"
+    [hidden]="falhou()"
+    (loadedmetadata)="pronto.set(true)"
+    (error)="falhou.set(true)"
+    (play)="tocando.set(true)"
+    (pause)="tocando.set(false)"
+  ></video>
+  @if (pronto() && !falhou()) {
+    <button
+      type="button"
+      class="play"
+      [class.tocando]="tocando()"
+      [attr.aria-label]="tocando() ? idioma.t().pausa : idioma.t().play"
+      (click)="alternar()"
+    ></button>
+  }
+</section>

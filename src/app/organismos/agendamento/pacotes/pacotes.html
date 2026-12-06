@@ -1,0 +1,17 @@
+@let t = idioma.t();
+<div class="lista">
+  @for (id of ids; track id) {
+    <button type="button" class="pacote" (click)="escolher(id)">
+      <span class="info">
+        <b>{{ t[id].n }}</b>
+        <em>{{ t[id].h }}</em>
+        <small>{{ t[id].d }}</small>
+      </span>
+      <span class="valor">
+        <strong>{{ reais(precos[id]) }}</strong>
+        <small>{{ t.porCarro }}</small>
+        <span class="escolher">{{ t.escolher }} ›</span>
+      </span>
+    </button>
+  }
+</div>

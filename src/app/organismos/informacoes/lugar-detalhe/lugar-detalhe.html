@@ -1,0 +1,22 @@
+@let t = idioma.t();
+<article class="cena">
+  <img [src]="lugar().foto" [alt]="texto().nome" />
+  <small class="credito">{{ t.foto }}: {{ lugar().credito }}</small>
+
+  <div class="texto">
+    <h3>{{ texto().nome }}</h3>
+    <p class="resumo">
+      {{ texto().resumo }}
+      @if (lugar().minutos) {
+        · ≈ {{ lugar().minutos }} {{ t.minutos }}
+      }
+    </p>
+    <p>{{ texto().texto }}</p>
+    <p>
+      <b>{{ t.dica }}:</b> {{ texto().dica }}
+    </p>
+    <button type="button" class="btn destaque" (click)="info.abrir('contato')">
+      {{ t.falar }}
+    </button>
+  </div>
+</article>

@@ -1,0 +1,33 @@
+@let t = idioma.t();
+<div class="contato">
+  <p class="intro">{{ t.contatoTexto }}</p>
+
+  <section class="canal">
+    <h3>WhatsApp</h3>
+    <p class="numero">{{ numero }}</p>
+    <!-- tablet: a pessoa abre no próprio celular; celular: abre o app -->
+    <div class="so-tablet qr">
+      <app-qr-code [texto]="linkWhats()" />
+      <p>{{ t.contatoQr }}</p>
+    </div>
+    <a class="btn destaque so-celular" target="_blank" rel="noopener" [href]="linkWhats()">
+      {{ t.abrirWhats }}
+    </a>
+  </section>
+
+  @if (instagram) {
+    <section class="canal">
+      <h3>Instagram</h3>
+      <p class="numero">&#64;{{ instagram }}</p>
+      <div class="so-tablet qr">
+        <app-qr-code [texto]="linkInsta" />
+        <p>{{ t.contatoQrInsta }}</p>
+      </div>
+      <a class="btn contorno so-celular" target="_blank" rel="noopener" [href]="linkInsta">
+        {{ t.abrirInsta }}
+      </a>
+    </section>
+  }
+
+  <p class="mini">{{ t.indep }}</p>
+</div>

@@ -1,0 +1,38 @@
+@let t = idioma.t();
+<div class="resumo">
+  <div class="envio">
+    @if (temWhats) {
+      <!-- tablet: QR para a pessoa enviar do próprio celular -->
+      <div class="so-tablet">
+        <app-qr-code [texto]="reserva.linkWhats()" />
+        <p>{{ t.aponte }}</p>
+      </div>
+      <a
+        class="btn destaque so-celular"
+        target="_blank"
+        rel="noopener"
+        [href]="reserva.linkWhats()"
+      >
+        {{ t.enviar }}
+      </a>
+    } @else {
+      <p class="erro">{{ t.semNumero }}</p>
+    }
+  </div>
+
+  <div class="detalhes">
+    <dl>
+      @for (linha of reserva.linhas(); track linha[0]) {
+        <dt>{{ linha[0] }}</dt>
+        <dd>{{ linha[1] }}</dd>
+      }
+    </dl>
+    <p class="nota">
+      <b>{{ t.pedido }}</b>
+    </p>
+    @if (regras()) {
+      <p class="nota">{{ regras() }}</p>
+    }
+    <button type="button" class="btn contorno" (click)="reserva.fechar()">{{ t.novo }}</button>
+  </div>
+</div>

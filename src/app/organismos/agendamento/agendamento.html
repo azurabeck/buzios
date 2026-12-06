@@ -1,0 +1,36 @@
+<app-janela
+  [aberta]="reserva.tela() !== null"
+  [titulo]="titulo()"
+  [chave]="reserva.tela()"
+  [passo]="passo()"
+  [passos]="total"
+  lado="36%"
+  ladoEmPe="250px"
+  (voltar)="reserva.voltar()"
+  (sair)="reserva.fechar()"
+>
+  <div lado class="cheio lado-pedido">
+    <app-seu-pedido [vazio]="passo() < 2" />
+  </div>
+
+  @switch (reserva.tela()) {
+    @case ('opcoes') {
+      <app-pacotes />
+    }
+    @case ('pacotes') {
+      <app-pacotes />
+    }
+    @case ('quando') {
+      <app-quando />
+    }
+    @case ('dados') {
+      <app-dados />
+    }
+    @case ('regras') {
+      <app-regras />
+    }
+    @case ('resumo') {
+      <app-resumo />
+    }
+  }
+</app-janela>

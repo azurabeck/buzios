@@ -1,0 +1,31 @@
+@let t = idioma.t();
+<button
+  type="button"
+  class="premio"
+  [attr.aria-pressed]="info.tela() === 'noticia'"
+  (click)="info.tela.set('noticia')"
+>
+  <small>★ {{ t.premio }}</small>
+  <b>{{ t.noticiaTitulo }}</b>
+</button>
+
+@for (g of grupos; track g.id) {
+  <h3>{{ t.grupos[g.id] }}</h3>
+  <div class="lista">
+    @for (l of g.lugares; track l.id) {
+      @let texto = l.textos[idioma.lang()];
+      <button
+        type="button"
+        class="lugar"
+        [attr.aria-pressed]="info.tela() === 'lugar:' + l.id"
+        (click)="info.abrirLugar(l.id)"
+      >
+        <img [src]="l.foto" alt="" loading="lazy" />
+        <span>
+          <b>{{ texto.nome }}</b>
+          <small>{{ texto.resumo }}</small>
+        </span>
+      </button>
+    }
+  </div>
+}

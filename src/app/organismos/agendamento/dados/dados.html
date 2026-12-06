@@ -1,0 +1,42 @@
+@let t = idioma.t();
+@let p = reserva.pedido();
+<form class="form" novalidate autocomplete="off" (ngSubmit)="continuar()">
+  <label class="campo">
+    <span>{{ t.nome }}</span>
+    <input
+      name="nome"
+      maxlength="50"
+      [ngModel]="p.nome"
+      (ngModelChange)="reserva.mudar({ nome: $event })"
+    />
+  </label>
+  <label class="campo">
+    <span>{{ t.embarque }}</span>
+    <input
+      name="embarque"
+      maxlength="90"
+      [placeholder]="t.embarqueDica"
+      [ngModel]="p.embarque"
+      (ngModelChange)="reserva.mudar({ embarque: $event })"
+    />
+  </label>
+
+  <div class="verif">
+    <label class="marcar">
+      <input
+        type="checkbox"
+        name="verificado"
+        [ngModel]="p.verificado"
+        (ngModelChange)="reserva.mudar({ verificado: $event })"
+      />
+      <b>{{ t.verif }}</b>
+    </label>
+    <p>{{ t.verifNota }}</p>
+    <p class="mini">{{ t.indep }}</p>
+  </div>
+
+  <div class="rodape">
+    <p class="erro" role="alert">{{ erro() }}</p>
+    <button class="btn destaque">{{ t.continuar }}</button>
+  </div>
+</form>

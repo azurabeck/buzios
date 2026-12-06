@@ -1,0 +1,34 @@
+@let t = idioma.t();
+<p class="nota">{{ t.termosDestaque }}</p>
+
+<div class="termos">
+  @for (s of secoes(); track s.titulo) {
+    <section>
+      <h3>{{ s.titulo }}</h3>
+      <ul>
+        @for (item of s.itens; track item) {
+          <li [class.forte]="item.startsWith('!')">{{ item.replace('!', '') }}</li>
+        }
+      </ul>
+    </section>
+  }
+</div>
+
+<div class="fim">
+  <div>
+    @if (contratada.nome) {
+      <p>
+        <b>{{ contratada.nome }}</b> · {{ contratada.documento }} · {{ contratada.endereco }} ·
+        {{ contratada.contato }}
+      </p>
+    }
+    <p class="mini">{{ t.termosVersao }} {{ versao }}</p>
+  </div>
+  @if (copia) {
+    <div class="copia">
+      <app-qr-code [texto]="copia" />
+      <span>{{ t.termosCopia }}</span>
+    </div>
+  }
+  <button type="button" class="btn" (click)="info.voltar()">{{ t.termosOk }}</button>
+</div>
