@@ -29,9 +29,13 @@ async function carregar() {
   }
 }
 async function quadroClipe(c, f) {
-  const [, , brilho, de] = FOTOS[c.foto], p = new Promise(r => clipe.requestVideoFrameCallback(r));
-  clipe.currentTime = de + f / FPS + .001;
-  await Promise.race([p, new Promise(r => setTimeout(r, 1500))]);
+  // "seeked" funciona mesmo com a aba oculta (requestVideoFrameCallback não)
+  const [, , brilho, de] = FOTOS[c.foto], alvo = de + f / FPS + .001;
+  if (Math.abs(clipe.currentTime - alvo) > .0005) {
+    const p = new Promise(r => clipe.addEventListener('seeked', r, { once: true }));
+    clipe.currentTime = alvo;
+    await Promise.race([p, new Promise(r => setTimeout(r, 5000))]);
+  }
   const x = tela.getContext('2d');
   x.filter = `saturate(1.15) brightness(${brilho})`;
   x.drawImage(clipe, 0, 0);
@@ -116,7 +120,8 @@ async function gerar(l, fmt) {
     const v = new VideoFrame(cv, { timestamp: Math.round(q * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
     e.encode(v, { keyFrame: q % 30 === 0 });
     v.close();
-    while (e.encodeQueueSize > 6) await new Promise(r => setTimeout(r, 2));
+    // evento do codificador: setTimeout fica lento com a aba oculta
+    while (e.encodeQueueSize > 6) await new Promise(r => e.addEventListener('dequeue', r, { once: true }));
     if (erro) throw erro;
   }
   await e.flush();
