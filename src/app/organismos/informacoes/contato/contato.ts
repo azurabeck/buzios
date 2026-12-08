@@ -23,5 +23,7 @@ export class Contato {
   protected readonly linkWhats = computed(
     () => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(this.idioma.t().whatsMsg)}`,
   );
+  protected readonly telegram = CONFIG.telegram ? '@' + CONFIG.telegram : this.numero;
+  protected readonly linkTelegram = `https://t.me/${CONFIG.telegram || '+' + CONFIG.whatsapp}`;
   protected readonly linkInsta = `https://instagram.com/${CONFIG.instagram}`;
 }

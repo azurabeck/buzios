@@ -1,8 +1,15 @@
-import { Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
 import { CONFIG } from '../../config';
 import { IdiomaService } from '../../idioma.service';
 
-/** Vídeo da página inicial, com botão de pausa. */
+/** Código de vídeo do YouTube: 11 letras, números, - ou _. */
+const CODIGO = /^[\w-]{11}$/;
+
+/**
+ * Vídeo da página inicial, vindo do YouTube (não pesa no site).
+ * Sem controles e sem clique: o passageiro não sai do site pelo vídeo.
+ */
 @Component({
   selector: 'app-filme',
   templateUrl: './filme.html',
@@ -10,38 +17,55 @@ import { IdiomaService } from '../../idioma.service';
 })
 export class Filme {
   protected readonly idioma = inject(IdiomaService);
-  private readonly video = viewChild.required<ElementRef<HTMLVideoElement>>('video');
+  private readonly sanitizer = inject(DomSanitizer);
+  private readonly quadro = viewChild<ElementRef<HTMLIFrameElement>>('quadro');
 
   protected readonly capa = `url("${CONFIG.capa}")`;
-  protected readonly pronto = signal(false);
-  protected readonly falhou = signal(false);
-  protected readonly tocando = signal(false);
+  protected readonly tocando = signal(true);
+  protected readonly carregou = signal(false);
 
-  /** Um vídeo por idioma, menor no celular. */
-  protected readonly fonte = computed(() => {
-    const videos = CONFIG.videos[this.idioma.lang()];
-    return matchMedia('(max-width: 699px)').matches ? videos.celular : videos.tablet;
+  protected readonly codigo = computed(() => {
+    const c = CONFIG.youtube[this.idioma.lang()].trim();
+    return CODIGO.test(c) ? c : '';
   });
 
-  constructor() {
-    effect(() => {
-      const el = this.video().nativeElement;
-      el.muted = true; // sem isso o navegador bloqueia o início automático
-      this.falhou.set(false);
-      el.src = this.fonte();
-      this.tocar();
+  /** O código foi validado acima, então o endereço é seguro. */
+  protected readonly endereco = computed(() => {
+    const c = this.codigo();
+    if (!c) return null;
+    const p = new URLSearchParams({
+      autoplay: '1',
+      mute: '1',
+      loop: '1',
+      playlist: c, // necessário para o loop
+      controls: '0',
+      disablekb: '1',
+      fs: '0',
+      iv_load_policy: '3',
+      playsinline: '1',
+      rel: '0',
+      enablejsapi: '1',
+      origin: location.origin,
     });
-  }
+    return this.sanitizer.bypassSecurityTrustResourceUrl(
+      `https://www.youtube-nocookie.com/embed/${c}?${p}`,
+    );
+  });
 
+  /** Volta a tocar (quando o tablet fica parado e o site reinicia). */
   tocar() {
-    this.video()
-      .nativeElement.play()
-      .catch(() => {});
+    if (!this.tocando()) this.comando('playVideo');
   }
 
   protected alternar() {
-    const el = this.video().nativeElement;
-    if (el.paused) this.tocar();
-    else el.pause();
+    this.comando(this.tocando() ? 'pauseVideo' : 'playVideo');
+  }
+
+  private comando(func: 'playVideo' | 'pauseVideo') {
+    this.quadro()?.nativeElement.contentWindow?.postMessage(
+      JSON.stringify({ event: 'command', func, args: [] }),
+      'https://www.youtube-nocookie.com',
+    );
+    this.tocando.set(func === 'playVideo');
   }
 }

@@ -113,12 +113,14 @@ const pt = {
   abrirWhats: 'Conversar no WhatsApp',
   abrirInsta: 'Abrir o Instagram',
   comoPassos: [
-    'Chame no WhatsApp ou no Instagram.',
+    'Chame no WhatsApp, no Telegram ou no Instagram.',
     'Combinamos data, horário e local de embarque.',
     'Conferimos o selo Verificado da sua conta Uber.',
     'Confirmamos a reserva por WhatsApp.',
     'No dia, o motorista busca você. Boa viagem!',
   ],
+  contatoQrTelegram: 'Aponte a câmera do celular para abrir a conversa no Telegram',
+  abrirTelegram: 'Conversar no Telegram',
 };
 export type Textos = typeof pt;
 
@@ -242,12 +244,14 @@ const en: Textos = {
   abrirWhats: 'Chat on WhatsApp',
   abrirInsta: 'Open Instagram',
   comoPassos: [
-    'Message us on WhatsApp or Instagram.',
+    'Message us on WhatsApp, Telegram or Instagram.',
     'We agree the date, time and pick-up place.',
     'We check the Verified badge on your Uber account.',
     'We confirm the booking on WhatsApp.',
     'On the day, the driver picks you up. Enjoy!',
   ],
+  contatoQrTelegram: 'Point your phone camera here to open the chat on Telegram',
+  abrirTelegram: 'Chat on Telegram',
 };
 
 const es: Textos = {
@@ -374,12 +378,14 @@ const es: Textos = {
   abrirWhats: 'Conversar por WhatsApp',
   abrirInsta: 'Abrir Instagram',
   comoPassos: [
-    'Escríbenos por WhatsApp o Instagram.',
+    'Escríbenos por WhatsApp, Telegram o Instagram.',
     'Acordamos fecha, horario y lugar de recogida.',
     'Verificamos la insignia Verificado de tu cuenta Uber.',
     'Confirmamos la reserva por WhatsApp.',
     'El día del viaje, el conductor te busca. ¡Buen viaje!',
   ],
+  contatoQrTelegram: 'Apunta la cámara de tu móvil para abrir la conversación en Telegram',
+  abrirTelegram: 'Conversar por Telegram',
 };
 
 export const TEXTOS: Record<Lang, Textos> = { pt, en, es };

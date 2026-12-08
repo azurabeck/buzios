@@ -15,6 +15,18 @@
     </a>
   </section>
 
+  <section class="canal">
+    <h3>Telegram</h3>
+    <p class="numero">{{ telegram }}</p>
+    <div class="so-tablet qr">
+      <app-qr-code [texto]="linkTelegram" />
+      <p>{{ t.contatoQrTelegram }}</p>
+    </div>
+    <a class="btn contorno so-celular" target="_blank" rel="noopener" [href]="linkTelegram">
+      {{ t.abrirTelegram }}
+    </a>
+  </section>
+
   @if (instagram) {
     <section class="canal">
       <h3>Instagram</h3>

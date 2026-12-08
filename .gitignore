@@ -42,3 +42,7 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Vídeos ficam fora do repositório (Área de trabalho\Videos Buzios / YouTube)
+*.mp4
+*.mov

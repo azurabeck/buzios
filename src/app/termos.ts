@@ -32,7 +32,7 @@ export const TERMOS: Record<Lang, SecaoTermos[]> = {
       itens: [
         'Quem agenda precisa ter 18 anos ou mais. É o responsável pela viagem, e o contrato fica em seu nome.',
         'O responsável mostra a própria conta da Uber, no seu celular, para conferirmos o selo “Verificado”. Nunca pedimos senha.',
-        '!O contato pelo site, WhatsApp ou Instagram é um pedido de informação. A reserva só vale depois que confirmarmos por WhatsApp a data, o selo e o sinal.',
+        '!O contato pelo site, WhatsApp, Telegram ou Instagram é um pedido de informação. A reserva só vale depois que confirmarmos por WhatsApp a data, o selo e o sinal.',
         'Junto com a confirmação, você recebe uma cópia destes termos.',
       ],
     },
@@ -139,7 +139,7 @@ export const TERMOS: Record<Lang, SecaoTermos[]> = {
       titulo: '13. Seus dados (LGPD)',
       itens: [
         'Usamos nome, embarque, data e a conferência do selo só para organizar a viagem e cumprir obrigações legais.',
-        'O site não coleta seus dados: a conversa acontece no WhatsApp ou no Instagram. Não vendemos nem divulgamos.',
+        'O site não coleta seus dados: a conversa acontece no WhatsApp, no Telegram ou no Instagram. Não vendemos nem divulgamos.',
         'Você pode pedir acesso, correção ou exclusão pelo WhatsApp.',
       ],
     },
@@ -158,7 +158,7 @@ export const TERMOS: Record<Lang, SecaoTermos[]> = {
       itens: [
         'The person booking must be 18 or over. They are responsible for the trip, and the contract is in their name.',
         'That person shows their own Uber account, on their phone, so we can check the “Verified” badge. We never ask for a password.',
-        '!Contact through the site, WhatsApp or Instagram is an enquiry. The booking is only valid after we confirm the date, the badge and the deposit on WhatsApp.',
+        '!Contact through the site, WhatsApp, Telegram or Instagram is an enquiry. The booking is only valid after we confirm the date, the badge and the deposit on WhatsApp.',
         'With the confirmation you receive a copy of these terms.',
       ],
     },
@@ -265,7 +265,7 @@ export const TERMOS: Record<Lang, SecaoTermos[]> = {
       titulo: '13. Your data (LGPD)',
       itens: [
         'We use your name, pick-up place, date and the badge check only to organise the trip and meet legal duties.',
-        'The site does not collect your data: the conversation happens on WhatsApp or Instagram. We do not sell or disclose it.',
+        'The site does not collect your data: the conversation happens on WhatsApp, Telegram or Instagram. We do not sell or disclose it.',
         'You can ask for access, correction or deletion on WhatsApp.',
       ],
     },
@@ -284,7 +284,7 @@ export const TERMOS: Record<Lang, SecaoTermos[]> = {
       itens: [
         'Quien reserva debe tener 18 años o más. Es el responsable del viaje, y el contrato queda a su nombre.',
         'El responsable muestra su propia cuenta de Uber, en su móvil, para verificar la insignia “Verificado”. Nunca pedimos contraseña.',
-        '!El contacto por el sitio, WhatsApp o Instagram es una consulta. La reserva solo vale cuando confirmamos por WhatsApp la fecha, la insignia y la seña.',
+        '!El contacto por el sitio, WhatsApp, Telegram o Instagram es una consulta. La reserva solo vale cuando confirmamos por WhatsApp la fecha, la insignia y la seña.',
         'Con la confirmación recibes una copia de estos términos.',
       ],
     },
@@ -391,7 +391,7 @@ export const TERMOS: Record<Lang, SecaoTermos[]> = {
       titulo: '13. Tus datos (LGPD)',
       itens: [
         'Usamos nombre, lugar de recogida, fecha y la verificación de la insignia solo para organizar el viaje y cumplir la ley.',
-        'El sitio no recoge tus datos: la conversación es por WhatsApp o Instagram. No los vendemos ni divulgamos.',
+        'El sitio no recoge tus datos: la conversación es por WhatsApp, Telegram o Instagram. No los vendemos ni divulgamos.',
         'Puedes pedir acceso, corrección o eliminación por WhatsApp.',
       ],
     },
